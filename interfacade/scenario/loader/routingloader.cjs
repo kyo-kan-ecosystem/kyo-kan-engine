@@ -1,4 +1,9 @@
-const { LoaderForNamespaceDoesNotExistError }  "./error.cjs"
+const { ScenarioIntermidiateExpressionBuilder } = require("../intermidiate_expression/builder.cjs")
+const { ScenarioIntermidiateExpression } = require("../intermidiate_expression/class.cjs")
+
+const { LoaderForNamespaceDoesNotExistError } = require("./error.cjs")
+
+const DEFAULT_INTERMEDIATE_EXPRESSION_BUILDER = new ScenarioIntermidiateExpressionBuilder()
 
 /**
  * @typedef {import("./protocol").ScenarioLoaderInterFace} ScenarioLoaderInterFace
@@ -6,48 +11,83 @@ const { LoaderForNamespaceDoesNotExistError }  "./error.cjs"
  */
 class RoutingLoader {
     /**
-     * @type {{[k in string]:ScenarioLoaderInterFace}}
+     * @type {{[k in string]: import("./protocol").ScenarioLoaderRawInterFace}}
      */
     loaderMap
 
     /**
      * 
-     * @param {*} interMidiateStore 
-     * @param {*} compiler  
+     * @param {import("../../store/protocol").StoreInterface} interMidiateStore 
+     * @param {ScenarioIntermidiateExpressionBuilder} interMidiateExpressionBuilder  
      * @param {*} loaderMap 
      */
-    constructor(interMidiateStore, compiler, loaderMap = {},) {
+    constructor(loaderMap = {}, interMidiateStore, interMidiateExpressionBuilder = DEFAULT_INTERMEDIATE_EXPRESSION_BUILDER) {
         this.loaderMap = Object.assign({}, loaderMap)
 
         this.interMidiateStore = interMidiateStore
-        this.compiler = compiler
+        this.interMidiateExpressionBuilder = interMidiateExpressionBuilder
 
 
     }
     /**
-     * @param {any} ScenarioID
+     * @param {import("./protocol").ScenarioID} scenarioID
      */
-    async loadPlugins(ScenarioID) {
+    async loadContext(scenarioID) {
+        const loadResult = await this.loadScenario(scenarioID)
+        if (loadResult.isExist === false) {
+            return { isExist: false }
 
-
-    }
-    /**
-     * @param {any} ScenarioID
-     */
-    async loadScenario(ScenarioID) {
-        throw new Error("Method not implemented.")
-    }
-    /**
-     * @param {import("./protocol").ScenarioID} scenarioId
-     */
-    async loadContext(scenarioId) {
-        if (scenarioId.nameSpace in this.loaderMap === false) {
-
-            throw new LoaderForNamespaceDoesNotExistError()
         }
-        return await this.loaderMap[scenarioId.nameSpace].loadContext(scenarioId)
+        const context = await loadResult.scenario?.getContext()
+        const plugins = await loadResult.scenario?.pluginBundle.getWorkflowAndExecutorPlugins()
+        context?.setPlugins(plugins?.workflows, plugins?.executors)
+        return Object.assign({ isExist: true }, context)
+    }
+    /**
+     * @param {import("./protocol").ScenarioID} scenarioID
+     * @returns {Promise<import("./protocol").PluginsLoadResult>}
+     */
+    async loadPlugins(scenarioID) {
+
+        const loadResult = await this.loadScenario(scenarioID)
+        if (loadResult.isExist === false) {
+            return { isExist: false }
+
+        }
+        const plugins = await loadResult.scenario?.pluginBundle.getWorkflowAndExecutorPlugins()
+        return Object.assign({ isExist: true }, plugins)
+
+
+
 
     }
+
+    /**
+     * @param {import("./protocol").ScenarioID} scenarioID
+     * @returns {Promise<import("./protocol").ScenarioLoadResult>}
+     */
+    async loadScenario(scenarioID) {
+        const interMidateId = this._generateId(scenarioID)
+        const intermidiateResult = await this.interMidiateStore.get(interMidateId)
+        if (intermidiateResult.isExist === true) {
+            return { isExist: true, scenario: intermidiateResult.value }
+        }
+        const loadResult = await this.loaderMap[scenarioID.nameSpace].loadScenario(scenarioID)
+        if (loadResult.isExist === false) {
+            return { isExist: false }
+
+        }
+
+        const interMidateExpression = await this.interMidiateExpressionBuilder.build(loadResult.scenario)
+        await this.interMidiateStore.set(interMidateId, interMidateExpression)
+        return { isExist: true, scenario: interMidateExpression }
+
+
+
+    }
+
+
+
     /**
      * @param {import("./protocol").ScenarioID} scenarioId
      */

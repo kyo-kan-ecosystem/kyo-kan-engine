@@ -4,6 +4,3 @@ export interface ContextStore = {
     set: (id, context) => Promise<any> | any
 }
 
-export type ScenarioLoader = {
-    load: (id) => Promise<any> | any
-}

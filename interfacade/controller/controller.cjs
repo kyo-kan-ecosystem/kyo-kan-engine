@@ -8,7 +8,7 @@ class Controller {
 
 
     /**
-     * @type {import("./protocol").ScenarioLoader}
+     * @type {import("../scenario/loader/protocol").ScenarioLoaderInterFace}
      * 
      * 
      */
@@ -40,11 +40,14 @@ class Controller {
     }
     /**
      * 
-     * @param {*} id 
+     * @param {*} scenarioId 
      * @param {*} request 
      * @param {*} api 
      */
-    _getContetxtFromScenario(id, request, api) { }
+    async _getContetxtFromScenario(scenarioId, request, api) {
+
+        const { } = await this.sceanrioLoader.loadContext
+    }
     /**
      * 
      * @param {*} id 

@@ -53,12 +53,12 @@ class ScenarioIntermidiateExpression {
     }
     /**
      * 
-     * @param {*} api 
+     *  
      */
-    getContext(api) {
+    async getContext() {
 
-        const context = new this.contextClass({ datas: this.datas, api })
-        context
+        return new this.contextClass({ datas: this.datas })
+
 
 
 

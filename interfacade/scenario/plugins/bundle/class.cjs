@@ -51,7 +51,7 @@ class PluginBundle {
             /**
              * @type {import("../../../../protocol/plugin/protocol").PluginManager}
              */
-            const manager = target[id];
+            const manager = target[id]
             proms.push(this._buildPlugin(id, manager))
 
         }

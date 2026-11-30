@@ -1,27 +1,38 @@
 import { Context } from "../../../protocol/index.protocol"
+import type { ScenarioIntermidiateExpression } from "../intermidiate_expression/class.cjs"
 import type { Scenario } from "../scenario.cjs"
-export type PluginsRespone = {
+export type PluginsLoadResult = {
     isExist: boolean,
     workflows?: any,
     executors?: any
 }
 export type ContextLoadResult = {
     isExist: boolean,
-    context: Context.Class
+    context?: Context.Class
 }
 export type ScenarioID = {
-    nameSpace: string,
-    id: string
+    nameSpace: string | number,
+    id: string | number
 }
 
 export type ScenarioLoadResult = {
     isExist: boolean,
-    scenario: Scenario
+    scenario?: ScenarioIntermidiateExpression
 }
 export interface ScenarioLoaderInterFace {
     loadContext(ScenarioID) => Promise<ContextLoadResult>
-    loadPlugins(ScenarioID) => Promise<PluginsRespone>
-    loadScenario(ScenarioID) => Promise<>
+    loadPlugins(ScenarioID) => Promise<PluginsLoadResult>
+    loadScenario(ScenarioID) => Promise<ScenarioLoadResult>
+
+
+}
+export type ScenarioLoadRawResult = {
+    isExist: boolean,
+    scenario?: Scenario
+}
+export interface ScenarioLoaderRawInterFace {
+
+    loadScenario(ScenarioID) => Promise<ScenarioLoadRawResult> | ScenarioLoadRawResult
 
 
 }
