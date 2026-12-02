@@ -32,7 +32,7 @@ class StoreDependencyRegistratorClass {
      * 
      * @param {any} builder 
      */
-    registorPersistantStoreBuilder(builder) {
+    registerPersistantStoreBuilder(builder) {
         this.persistantStoreBuilder = builder
 
     }

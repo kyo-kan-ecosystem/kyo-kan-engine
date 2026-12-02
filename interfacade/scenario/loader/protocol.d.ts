@@ -20,9 +20,9 @@ export type ScenarioLoadResult = {
     scenario?: ScenarioIntermidiateExpression
 }
 export interface ScenarioLoaderInterFace {
-    loadContext(ScenarioID) => Promise<ContextLoadResult>
-    loadPlugins(ScenarioID) => Promise<PluginsLoadResult>
-    loadScenario(ScenarioID) => Promise<ScenarioLoadResult>
+    loadContext(scenarioID: ScenarioID) => Promise<ContextLoadResult>
+    loadPlugins(scenarioID: ScenarioID) => Promise<PluginsLoadResult>
+    loadScenario(scenarioID: ScenarioID) => Promise<ScenarioLoadResult>
 
 
 }

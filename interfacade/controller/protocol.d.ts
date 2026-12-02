@@ -1,6 +1,2 @@
 
-export interface ContextStore = {
-    get: (id) => Promise<any> | any
-    set: (id, context) => Promise<any> | any
-}
-
+export type StoreBuildersShared memoryStoreBuilder, temporaryStoreBuilder, consistantStoreBuilder, senarioLoader

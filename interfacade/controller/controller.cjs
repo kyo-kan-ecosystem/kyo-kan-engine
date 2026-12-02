@@ -16,7 +16,7 @@ class Controller {
 
     /**
      * @param {import("../../src/context/store/protocol").ContextStore} contextStore
-     * @param {import("./protocol").ScenarioLoader} scenarioLoader
+     * @param {import("../scenario/loader/routingloader.cjs").ScenarioLoaderInterFace} scenarioLoader
      */
     constructor(contextStore, scenarioLoader) {
         this.sceanrioLoader = scenarioLoader
@@ -35,6 +35,10 @@ class Controller {
     async runFromScenarioId(id, contextId, request, api = {}) {
 
         const context = await this._getContetxtFromScenario(id, request, api)
+        if (context === false) {
+            return false
+        }
+        // @ts-ignore
         await this.contextStore.set(contextId, { context, scenarioId: id })
         return await this._run(context, request)
     }
@@ -46,7 +50,13 @@ class Controller {
      */
     async _getContetxtFromScenario(scenarioId, request, api) {
 
-        const { } = await this.sceanrioLoader.loadContext
+        const { isExist, context } = await this.sceanrioLoader.loadContext(scenarioId)
+        if (isExist === false) {
+            return false
+        }
+        context?.setApi(api)
+        return context
+
     }
     /**
      * 
