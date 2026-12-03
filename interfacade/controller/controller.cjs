@@ -16,7 +16,7 @@ class Controller {
 
     /**
      * @param {import("../../src/context/store/protocol").ContextStore} contextStore
-     * @param {import("../scenario/loader/routingloader.cjs").ScenarioLoaderInterFace} scenarioLoader
+     * @param {import("../scenario/loader/routingloader/class.cjs").ScenarioLoaderInterFace} scenarioLoader
      */
     constructor(contextStore, scenarioLoader) {
         this.sceanrioLoader = scenarioLoader

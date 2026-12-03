@@ -1,4 +1,5 @@
 import { Context } from "../../../protocol/index.protocol"
+import { SharedObjects, SharedStoreBuildersAndConfigure } from "../../protocol"
 import type { ScenarioIntermidiateExpression } from "../intermidiate_expression/class.cjs"
 import type { Scenario } from "../scenario.cjs"
 export type PluginsLoadResult = {
@@ -32,7 +33,18 @@ export type ScenarioLoadRawResult = {
 }
 export interface ScenarioLoaderRawInterFace {
 
-    loadScenario(ScenarioID) => Promise<ScenarioLoadRawResult> | ScenarioLoadRawResult
+    loadScenario(ScenarioID) => Promise<ScenarioLoadRawResult>
 
 
+}
+
+
+export interface ScenarioLoaderBuilderInterface {
+
+    build: (sharedStore: SharedStoreBuildersAndConfigure) => Promise<ScenarioLoaderInterFace>
+}
+
+export interface ScenarioLoaderRawBuilderInterface {
+
+    build: (sharedStore: SharedStoreBuildersAndConfigure) => Promise<ScenarioLoaderRawInterFace>
 }

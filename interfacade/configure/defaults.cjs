@@ -3,9 +3,9 @@
  * @type {import("./protocol").InterfacadeConfigure} 
  *  */
 const DEFAULT_CONFIGURE = {
-    storeNamespaces: {
-        scenario: 'scenario',
-        context: 'context'
+    stores: {
+        scenario: { namespace: 'scenario', epoc: 3600 * 24 },
+        context: { namespace: 'context', epoc: 3600 * 24 }
 
 
     }

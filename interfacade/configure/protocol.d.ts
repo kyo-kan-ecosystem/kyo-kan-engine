@@ -1,6 +1,6 @@
 export type InterfacadeConfigure {
-    storeNamespaces: {
-        scenario: string,
-        context: string
+    stores: {
+        scenario: { namespace: string, epoc: number },
+        context: { namespace: string, epoc: number },
     }
 }

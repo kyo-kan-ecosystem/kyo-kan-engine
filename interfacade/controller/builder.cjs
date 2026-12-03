@@ -25,7 +25,7 @@ class Builder {
 
         const sceanrioLoader = senarioLoaderBuilder.build(soreBuilderShared)
         /**
-         * @type {import("../protocol").SharedData}
+         * @type {import("../protocol").SharedObjects}
          */
         const sharedData = Object.assign({}, soreBuilderShared, { sceanrioLoader })
         const contextStore = contexStoreBuilder.build(sharedData)

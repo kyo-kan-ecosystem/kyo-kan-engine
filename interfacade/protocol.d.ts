@@ -1,11 +1,15 @@
+import { InterfacadeConfigRepositryClass } from "./configure/repositry.cjs"
 import { ScenarioLoaderInterFace } from "./scenario/loader/protocol"
 import { StoreBuilderInterface } from "./store/protocol"
 
-export type StoreBuildersShared = {
+export type SharedStoreBuildersAndConfigure = {
     memoryStoreBuilder: StoreBuilderInterface,
     temporaryStoreBuilder: StoreBuilderInterface,
-    consistantStoreBuilder: StoreBuilderInterface
+    consistantStoreBuilder: StoreBuilderInterface,
+    configure: InterfacadeConfigRepositryClass
 }
-export type SharedData = StoreBuildersShared & {
+
+
+export type SharedObjects = SharedStoreBuildersAndConfigure & {
     scenarioLoder: ScenarioLoaderInterFace
 }

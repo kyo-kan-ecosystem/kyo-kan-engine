@@ -1,28 +1,28 @@
-const { ScenarioIntermidiateExpressionBuilder } = require("../intermidiate_expression/builder.cjs")
-const { ScenarioIntermidiateExpression } = require("../intermidiate_expression/class.cjs")
+const { ScenarioIntermidiateExpressionBuilder } = require("../../intermidiate_expression/builder.cjs")
+const { ScenarioIntermidiateExpression } = require("../../intermidiate_expression/class.cjs")
 
-const { LoaderForNamespaceDoesNotExistError } = require("./error.cjs")
+const { LoaderForNamespaceDoesNotExistError } = require("../error.cjs")
 
 const DEFAULT_INTERMEDIATE_EXPRESSION_BUILDER = new ScenarioIntermidiateExpressionBuilder()
 
 /**
- * @typedef {import("./protocol").ScenarioLoaderInterFace} ScenarioLoaderInterFace
+ * @typedef {import("../protocol").ScenarioLoaderInterFace} ScenarioLoaderInterFace
  * @implements {ScenarioLoaderInterFace}
  */
 class RoutingLoader {
     /**
-     * @type {{[k in string]: import("./protocol").ScenarioLoaderRawInterFace}}
+     * @type {{[k in string]: import("../protocol").ScenarioLoaderRawInterFace}}
      */
     loaderMap
 
     /**
      * 
-     * @param {import("../../store/protocol").StoreInterface} interMidiateStore 
+     * @param {import("../../../store/protocol").StoreInterface} interMidiateStore 
      * @param {ScenarioIntermidiateExpressionBuilder} interMidiateExpressionBuilder  
      * @param {*} loaderMap 
      */
     constructor(loaderMap = {}, interMidiateStore, interMidiateExpressionBuilder = DEFAULT_INTERMEDIATE_EXPRESSION_BUILDER) {
-        this.loaderMap = Object.assign({}, loaderMap)
+        this.loaderMap = loaderMap
 
         this.interMidiateStore = interMidiateStore
         this.interMidiateExpressionBuilder = interMidiateExpressionBuilder
@@ -30,7 +30,7 @@ class RoutingLoader {
 
     }
     /**
-     * @param {import("./protocol").ScenarioID} scenarioID
+     * @param {import("../protocol").ScenarioID} scenarioID
      */
     async loadContext(scenarioID) {
         const loadResult = await this.loadScenario(scenarioID)
@@ -44,8 +44,8 @@ class RoutingLoader {
         return Object.assign({ isExist: true }, context)
     }
     /**
-     * @param {import("./protocol").ScenarioID} scenarioID
-     * @returns {Promise<import("./protocol").PluginsLoadResult>}
+     * @param {import("../protocol").ScenarioID} scenarioID
+     * @returns {Promise<import("../protocol").PluginsLoadResult>}
      */
     async loadPlugins(scenarioID) {
 
@@ -63,8 +63,8 @@ class RoutingLoader {
     }
 
     /**
-     * @param {import("./protocol").ScenarioID} scenarioID
-     * @returns {Promise<import("./protocol").ScenarioLoadResult>}
+     * @param {import("../protocol").ScenarioID} scenarioID
+     * @returns {Promise<import("../protocol").ScenarioLoadResult>}
      */
     async loadScenario(scenarioID) {
         const interMidateId = this._generateId(scenarioID)
@@ -89,7 +89,7 @@ class RoutingLoader {
 
 
     /**
-     * @param {import("./protocol").ScenarioID} scenarioId
+     * @param {import("../protocol").ScenarioID} scenarioId
      */
     _generateId(scenarioId) {
         return `${scenarioId.nameSpace}:${scenarioId.id}`

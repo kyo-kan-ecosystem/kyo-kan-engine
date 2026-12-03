@@ -10,6 +10,6 @@ export interface StoreInterface<ValueType = any> {
 
 }
 
-export interface StoreBuilderInterface = {
+export interface StoreBuilderInterface {
     build: (nameSpace: sting, epoc: number) => StoreInterface
 }
