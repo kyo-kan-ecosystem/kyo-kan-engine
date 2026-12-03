@@ -35,7 +35,7 @@ class Builder {
          */
         const loaderMap = {}
         for (const key in loaderMapProms) {
-            loaderMap[key] = await loaderMapProms
+            loaderMap[key] = await loaderMapProms[key]
         }
         const interMidateStore = await interMidiateStoreProm
         return new this.targetClass(loaderMap, interMidateStore)

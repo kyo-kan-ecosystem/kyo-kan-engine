@@ -33,7 +33,7 @@ export type ScenarioLoadRawResult = {
 }
 export interface ScenarioLoaderRawInterFace {
 
-    loadScenario(ScenarioID) => Promise<ScenarioLoadRawResult>
+    loadScenario(scenarioID: ScenarioID) => Promise<ScenarioLoadRawResult> | ScenarioLoadRawResult
 
 
 }
@@ -41,10 +41,10 @@ export interface ScenarioLoaderRawInterFace {
 
 export interface ScenarioLoaderBuilderInterface {
 
-    build: (sharedStore: SharedStoreBuildersAndConfigure) => Promise<ScenarioLoaderInterFace>
+    build: (sharedStoreAndConfigure: SharedStoreBuildersAndConfigure) => Promise<ScenarioLoaderInterFace>
 }
 
 export interface ScenarioLoaderRawBuilderInterface {
 
-    build: (sharedStore: SharedStoreBuildersAndConfigure) => Promise<ScenarioLoaderRawInterFace>
+    build: (sharedStoreAndConfigure: SharedStoreBuildersAndConfigure) => Promise<ScenarioLoaderRawInterFace> | ScenarioLoaderRawInterFace
 }
