@@ -4,7 +4,7 @@ const { AbstractRecursiveBuilder } = require("../../../../src/util/recursive_bui
 
 class PluginPackLoaderBuilder extends AbstractRecursiveBuilder {
     constructor() {
-        super()
+
     }
 }
 

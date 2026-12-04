@@ -1,15 +1,18 @@
+const { default: path } = require("node:path")
+const { ensureArray } = require("../../../../src/util/ensure_array.cjs")
 const { dynamicDefault } = require("../../../../src/util/is_void.cjs")
-const { PluginPackURLInvalidError } = require("./errors.cjs")
+
+
 /**
  * 
  * @type {import('../protocol').PluginPackDefaultModuleNameType} 
  */
 const DEFAULT_PLUGINPACK_NAME = 'Pack'
+
+const DetectAbsPathPattern = process.platform.indexOf('win') === 0 ? new RegExp('^[a-zA-Z]+:') : new RegExp('^/')
+
+
 class PluginPackLoader {
-    /**
-     * @type {import("./resolver/protocol.class.cjs").AbstractScenarioPluginpackResolver}
-     */
-    resolver
 
 
     /**
@@ -19,11 +22,11 @@ class PluginPackLoader {
     defaultPluginPackName
     /**
      * 
-     * @param {import("./resolver/protocol.class.cjs").AbstractScenarioPluginpackResolver } resolver
+     * 
      * @param {string} defaultPluginPackName  
      */
-    constructor(resolver, defaultPluginPackName = DEFAULT_PLUGINPACK_NAME) {
-        this.resolver = resolver
+    constructor(defaultPluginPackName = DEFAULT_PLUGINPACK_NAME) {
+
         this._loadPlugin = this._loadPluginPack.bind(this)
         this.defaultPluginPackName = defaultPluginPackName
 
@@ -32,16 +35,14 @@ class PluginPackLoader {
 
     /**
      * 
-     * @param {any[]} urls 
+     * @param {import("./resolver/protocol").ResolvedPath[]} resolvedPaths 
      */
-    async load(urls) {
+    async load(resolvedPaths) {
         const proms = []
 
-        for (const url of urls) {
-            const resolvedPath = this.resolver.resolve(url)
-            if (resolvedPath === false) {
-                throw new PluginPackURLInvalidError(url)
-            }
+        for (const resolvedPath of resolvedPaths) {
+
+
             proms.push(this._loadPluginPack(resolvedPath))
 
 
@@ -54,11 +55,29 @@ class PluginPackLoader {
      */
     async _loadPluginPack(resolvedPath) {
         const mod = await import(resolvedPath.path)
-        const modName = dynamicDefault(resolvedPath.moduleName, this.defaultPluginPackName)
+        const modNames = ensureArray(dynamicDefault(resolvedPath.moduleName, this.defaultPluginPackName))
+        let ret = mod
+        for (const modName of modNames) {
+            ret = ret[modName]
 
-        return mod[modName]
 
 
+        }
+
+        return ret
+
+
+    }
+    /**
+     * 
+     * @param {string} targetPath 
+     */
+    _processPathToRelative(targetPath) {
+        if (DetectAbsPathPattern.test(targetPath) === false) {
+            return targetPath
+
+        }
+        return path.relative(__filename, targetPath).replaceAll('\\', '/')
     }
 
 }
