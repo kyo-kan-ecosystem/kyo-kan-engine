@@ -20,7 +20,7 @@ class ScenarioPluginPack {
     /**
      * @type {string | undefined} 
      */
-    packageModuleName
+    moduleName
 
     /**
      * @type {string | undefined}
@@ -32,17 +32,17 @@ class ScenarioPluginPack {
      * @param {string |undefined} [param0.modulePath=undefined]
      * @param {string} [param0.url='']
      * @param {string | undefined} [param0.basedir=undefined]
-     * @param {string} [param0.packageModuleName]
+     * @param {string} [param0.moduleName]
      * 
      * 
      */
-    constructor({ modulePath = undefined, url = '', packageModuleName = undefined, basedir = undefined }) {
+    constructor({ modulePath = undefined, url = '', moduleName = undefined, basedir = undefined }) {
         this.executors = {}
         this.workflows = {}
         this.modulePath = modulePath
         this.url = url
         this.basedir = basedir
-        this.packageModuleName = packageModuleName
+        this.moduleName = moduleName
 
 
 

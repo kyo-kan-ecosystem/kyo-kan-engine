@@ -1,4 +1,4 @@
-const { StoreDependencyRegistrator } = require("../store/dependency_registator.cjs")
+const { InterfacadeConfigRepositry } = require("../configure/repositry.cjs")
 const { Controller } = require("./controller.cjs")
 class Builder {
     /**
@@ -13,23 +13,24 @@ class Builder {
     /**
      * @param {*} memoryStoreBuilder
      * @param {*} temporaryStoreBuilder
-     * @param {*} senarioLoaderBuilder
+     * @param {import("../scenario/loader/protocol").ScenarioLoaderBuilderInterface} senarioLoaderBuilder
      * @param {any} consistantStoreBuilder
      * @param {any} contexStoreBuilder
+     * @param {import("../configure/repositry.cjs").InterfacadeConfigRepositryClass} [configure=InterfacadeConfigRepositry] 
      */
-    build(memoryStoreBuilder, temporaryStoreBuilder, consistantStoreBuilder, senarioLoaderBuilder, contexStoreBuilder) {
+    async build(memoryStoreBuilder, temporaryStoreBuilder, consistantStoreBuilder, senarioLoaderBuilder, contexStoreBuilder, configure = InterfacadeConfigRepositry) {
         /**
-         * @type {import("./protocol").StoreBuildersShared}
+         * @type {import("../protocol").SharedStoreBuildersAndConfigure}
          */
-        const soreBuilderShared = { memoryStoreBuilder, temporaryStoreBuilder, consistantStoreBuilder }
+        const soreBuilderShared = { memoryStoreBuilder, temporaryStoreBuilder, consistantStoreBuilder, configure }
 
-        const sceanrioLoader = senarioLoaderBuilder.build(soreBuilderShared)
+        const scenarioLoader = await senarioLoaderBuilder.build(soreBuilderShared)
         /**
          * @type {import("../protocol").SharedObjects}
          */
-        const sharedData = Object.assign({}, soreBuilderShared, { sceanrioLoader })
+        const sharedData = Object.assign({}, soreBuilderShared, { scenarioLoader })
         const contextStore = contexStoreBuilder.build(sharedData)
-        return new this.targetClass(contextStore, sceanrioLoader)
+        return new this.targetClass(contextStore, scenarioLoader)
 
 
 

@@ -2,7 +2,7 @@ class AbstractScenarioPluginpackResolver {
     /**
      * @abstract
      * @param {string} url
-     * @returns {import("./protocol").ResolveResult | false} 
+     * @returns {import("./protocol")} 
      */
     resolve(url) {
         throw 'Not implemnted'

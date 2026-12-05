@@ -12,8 +12,8 @@ export type ContextLoadResult = {
     context?: Context.Class
 }
 export type ScenarioID = {
-    nameSpace: string | number,
-    id: string | number
+    nameSpace: string,
+    id: string
 }
 
 export type ScenarioLoadResult = {

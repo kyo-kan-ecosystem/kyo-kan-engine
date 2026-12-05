@@ -35,7 +35,7 @@ class PluginPackLoader {
 
     /**
      * 
-     * @param {import("./resolver/protocol").ResolvedPath[]} resolvedPaths 
+     * @param {import("../resolver/protocol").ResolvedPath[]} resolvedPaths 
      */
     async load(resolvedPaths) {
         const proms = []
@@ -51,7 +51,7 @@ class PluginPackLoader {
 
     }
     /**
-     * @param {import("./resolver/protocol").ResolvedPath}  resolvedPath
+     * @param {import("../resolver/protocol").ResolvedPath}  resolvedPath
      */
     async _loadPluginPack(resolvedPath) {
         const mod = await import(resolvedPath.path)

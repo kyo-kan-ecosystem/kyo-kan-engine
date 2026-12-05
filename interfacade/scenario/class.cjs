@@ -90,8 +90,8 @@ class Scenario {
              * @type {import('./protocol.js').ScenarioPluginPackUrlFormat}
              */
             const pluginPackURL = { url: pluginPack.url }
-            if (isVoid(pluginPack.packageModuleName) === false) {
-                pluginPackURL.packageModuleName = pluginPack.packageModuleName
+            if (isVoid(pluginPack.moduleName) === false) {
+                pluginPackURL.moduleName = pluginPack.moduleName
             }
             pluginPacks.push(pluginPackURL)
 
