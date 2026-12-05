@@ -20,3 +20,5 @@ export type PluginPackDefaultModuleType = {
     Pack: ScenarioPluginPack
 }
 export type PluginPackDefaultModuleNameType = keyof PluginPackDefaultModuleType
+
+
