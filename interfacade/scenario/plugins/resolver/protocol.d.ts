@@ -9,5 +9,5 @@ export interface ResolverInterface {
 }
 
 export interface ResolverBuilderInterface {
-    build: (sharedStoreBuildersAndConfigure: SharedStoreBuildersAndConfigure) => ResolverInterface
+    build: (sharedStoreBuildersAndConfigure: SharedStoreBuildersAndConfigure) => Promise<ResolverInterface> | ResolverInterface
 }

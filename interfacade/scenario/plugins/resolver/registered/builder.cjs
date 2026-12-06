@@ -14,7 +14,11 @@ class Builder {
      * @param {import("../../../../protocol").SharedStoreBuildersAndConfigure} sharedStoreBuildersAndConfigure
      */
     build(sharedStoreBuildersAndConfigure) {
-        sharedStoreBuildersAndConfigure.configure
+        const namespace = sharedStoreBuildersAndConfigure.configure.values.stores.resolver.registered.namespace
+        const store = sharedStoreBuildersAndConfigure.consistantStoreBuilder.build(namespace, -1)
+        this.resolver = new this.targetClass(store)
+        return this.resolver
+
 
     }
 
