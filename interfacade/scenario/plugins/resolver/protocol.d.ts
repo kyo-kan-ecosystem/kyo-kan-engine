@@ -1,13 +1,13 @@
 import { ScenarioPluginPackUrlFormat } from "../../protocol"
-
+import { SharedStoreBuildersAndConfigure } from "../../../protocol"
 export type ResolvedPath = { path: string, moduleName?: string | string[] }
-export type ResolveResult = ResolvedPath  ｜ false
+export type ResolveResult = ResolvedPath | false
 
 export interface ResolverInterface {
-    resolve: (urls: ScenarioPluginPackUrlFormat[]) => ResolveResult | false
+    resolve: (url: ScenarioPluginPackUrlFormat) => ResolveResult | Promise<ResolveResult>
 
 }
 
-export interface ResolverBuilder {
-    build: () => ResolverInterface
+export interface ResolverBuilderInterface {
+    build: (sharedStoreBuildersAndConfigure: SharedStoreBuildersAndConfigure) => ResolverInterface
 }
