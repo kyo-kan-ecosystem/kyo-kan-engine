@@ -30,16 +30,17 @@ class Scenario {
     pluginPacks
     /**
      * 
-     * @param {import('./plugins/pluginpack.cjs').ScenarioPluginPack[]} pluginPacks 
-     *  
+     * @param {import('./plugins/pluginpack.cjs').ScenarioPluginPack[]} pluginPacks
+     * @param {*} [root=undefined] 
+     * @param {any[]} [boots=[]] 
+     * @param {any} [executors={}]  
+     * @param {any} [workflows={}]  
      */
-    constructor(pluginPacks = []) {
-        this.executorPlugins = {}
-        this.workflowPlugins = {}
-        this.executorPlugins = {}
-        this.workflows = {}
-        this.executors = {}
-        this.boots = []
+    constructor(pluginPacks = [], root = undefined, workflows = {}, executors = {}, boots = []) {
+
+        this.workflows = Object.assign({}, workflows)
+        this.executors = Object.assign({}, executors)
+        this.boots = boots.concat([])
 
         this.pluginPacks = pluginPacks.concat([])
 

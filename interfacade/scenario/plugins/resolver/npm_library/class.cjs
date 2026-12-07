@@ -7,16 +7,16 @@
 class Class {
     /**
      * 
-     * @param {import("../../../protocol").ScenarioPluginPackUrlFormat} formatedUrl 
+     * @param {import("../../../protocol").ScenarioPluginPackUrlFormat} url 
      */
-    resolve(formatedUrl) {
-        if (formatedUrl.url.indexOf('://') != -1) {
+    resolve(url) {
+        if (url.url.indexOf('://') != -1) {
             return false
 
         }
         return {
-            path: formatedUrl.url,
-            moduleName: formatedUrl.moduleName
+            path: url.url,
+            moduleName: url.moduleName
         }
 
 
