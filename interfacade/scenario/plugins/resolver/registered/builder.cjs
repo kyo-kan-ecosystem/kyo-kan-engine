@@ -15,7 +15,7 @@ class Builder {
      */
     build(sharedStoreBuildersAndConfigure) {
         const namespace = sharedStoreBuildersAndConfigure.configure.values.stores.resolver.registered.namespace
-        const store = sharedStoreBuildersAndConfigure.consistantStoreBuilder.build(namespace, -1)
+        const store = sharedStoreBuildersAndConfigure.consistantStoreBuilder.build(namespace)
         this.resolver = new this.targetClass(store)
         return this.resolver
 

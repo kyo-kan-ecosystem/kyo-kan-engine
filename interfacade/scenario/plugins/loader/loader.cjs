@@ -9,7 +9,7 @@ const { dynamicDefault } = require("../../../../src/util/is_void.cjs")
  */
 const DEFAULT_PLUGINPACK_NAME = 'Pack'
 
-const DetectAbsPathPattern = process.platform.indexOf('win') === 0 ? new RegExp('^[a-zA-Z]+:') : new RegExp('^/')
+
 
 
 class PluginPackLoader {
@@ -73,7 +73,7 @@ class PluginPackLoader {
      * @param {string} targetPath 
      */
     _processPathToRelative(targetPath) {
-        if (DetectAbsPathPattern.test(targetPath) === false) {
+        if (path.isAbsolute(targetPath) === false) {
             return targetPath
 
         }
