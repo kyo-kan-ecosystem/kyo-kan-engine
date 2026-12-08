@@ -1,8 +1,13 @@
 
-
-const { LinerStore, LinerStoreBuilder } = require('./liner_store.cjs')
+/**
+ * @type {import('./ordered_store/index.cjs')}
+ */
+const OrderedStore = require('./ordered_store/index.cjs')
 const { StoreTemplate } = require('./template.cjs')
 const { AbtractSeriaraizableStore } = require('./seriaraizable.cjs')
-const { ComplexStoreBuilder } = require('./complex_store.cjs')
+/**
+ * @type {import('./complex_store/builder.cjs')}
+ */
+const ComplexStore = require('./complex_store/builder.cjs')
 
-module.exports = { LinerStore, StoreTemplate, AbtractSeriaraizableStore, LinerStoreBuilder, ComplexStoreBuilder }
+module.exports = { StoreTemplate, AbtractSeriaraizableStore, OrderedStore, ComplexStore }

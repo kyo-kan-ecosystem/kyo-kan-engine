@@ -1,19 +1,29 @@
-const { ComplexStoreBuilder } = require("../../../interfacade/store/complex_store.cjs")
-const { ContextStoreSeriaraizeBuilder } = require("./seriaraize.cjs")
-
+const { ComplexStoreBuilder } = require("../../../interfacade/store/complex_store/builder.cjs")
+const { Builder: seriaraizeStoreBuilder } = require("./seriaraize/builder.cjs")
+// **** 一番最後にbuildしてControllerになゲル
 class ContextStoreBuilder extends ComplexStoreBuilder {
 
 
     /**
-     * @param {any} memoryStoreBuilder
-     * @param {any} seriaraizedDataStoreBuilder
-     * @param {import("../../../interfacade/scenario/loader/protocol").ScenarioLoaderInterFace} sceanrioLoader
+     * @param {typeof seriaraizeStoreBuilder} [seriaraizeStoreBuilderClass=seriaraizeStoreBuilder] 
      */
-    constructor(memoryStoreBuilder, seriaraizedDataStoreBuilder, sceanrioLoader, contextStoreSeriaraizeBuilderClass = ContextStoreSeriaraizeBuilder) {
-        const _seriaraizedDataStoreBuilder = new contextStoreSeriaraizeBuilderClass(seriaraizedDataStoreBuilder, sceanrioLoader)
-        super(memoryStoreBuilder, _seriaraizedDataStoreBuilder)
-        this.scenarioLoader = sceanrioLoader
+    constructor(seriaraizeStoreBuilderClass = seriaraizeStoreBuilder) {
+        super()
+        this.seriaraizeStoreBuilderClass = seriaraizeStoreBuilder
+
+
     }
+    /**
+     * 
+     * @param {import("../../../interfacade/protocol").SharedObjects} share 
+     */
+    build(share) {
+        const seriaraizeStoreBuilder = new this.seriaraizeStoreBuilderClass(share.temporaryStoreBuilder, share.scenarioLoader)
+        const { namespace, epoc } = share.configure.values.stores.context
+        return super.build(namespace, epoc, share.memoryStoreBuilder, seriaraizeStoreBuilder)
+
+    }
+
 }
 
 module.exports = { ContextStoreBuilder }

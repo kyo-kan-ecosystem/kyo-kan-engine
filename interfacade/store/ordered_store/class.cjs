@@ -1,15 +1,13 @@
-const { isVoid, dynamicDefault } = require("../../src/util/is_void.cjs")
 
-
-class LinerStore {
+class Class {
     /**
-     * @type {import('./protocol.js').StoreInterface[]}
+     * @type {import('../protocol.js').StoreInterface[]}
      */
     stores
 
     /**
-     * 
-     * @param {import('./protocol.js').StoreInterface[]} stores 
+     *
+     * @param {import('../protocol.js').StoreInterface[]} stores
      */
     constructor(stores = []) {
         this.stores = stores
@@ -21,7 +19,7 @@ class LinerStore {
         let index = 0
         const len = this.stores.length
         /**
-         * @type {import("./protocol.js").StoreGetResponse}
+         * @type {import("../protocol.js").StoreGetResponse}
          */
         const res = { isExist: false }
         while (index < len) {
@@ -71,39 +69,4 @@ class LinerStore {
 
 }
 
-class LinerStoreBuilder {
-    /**
-     * @param {any} builders
-     */
-    constructor(builders, step = 2, storeClass = LinerStore) {
-        this.builders = builders
-        this.step = step
-        this.storeClass = storeClass
-        this.build = this.build.bind(this)
-    }
-    /**
-     * 
-     * @param {any} nameSpace
-     * @param {any} epoc
-     * @returns {import("./protocol.js").StoreInterface} 
-     */
-    build(nameSpace, epoc) {
-
-
-        let index = this.builders.length - 1
-        let _epoc = epoc
-        const stores = []
-        while (index > 0) {
-            const builder = this.builders[index]
-            const store = builder(nameSpace, _epoc)
-            _epoc = _epoc / this.step
-            index -= 1
-            stores.unshift(store)
-
-        }
-        return new this.storeClass(stores)
-
-    }
-}
-
-module.exports = { LinerStore, LinerStoreBuilder }
+module.exports = { Class }
