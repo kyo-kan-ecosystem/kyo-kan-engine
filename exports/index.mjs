@@ -13,4 +13,11 @@ export const Controller = require('../interfacade/controller/index.cjs')
 /**
  * @type {import('../interfacade/scenario_path/scenario_path.cjs')}
  */
-export const ScenarioPath = require('../ interfacade / scenario_path / scenario_path.cjs')
+export const ScenarioPath = require('../interfacade/scenario_path/scenario_path.cjs')
+
+/**
+ * @type {import('../interfacade/scenario/index.cjs')}
+ */
+export const Scenario = require('../interfacade/scenario/index.cjs')
+
+
