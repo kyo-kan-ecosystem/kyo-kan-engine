@@ -5,7 +5,7 @@
  * @implements {StoreInterface}
  * @abstract
  */
-class AbtractSeriaraizableStore {
+class AbstractSeriaraizableStore {
     /**
      * @type {StoreInterface}
      */
@@ -70,4 +70,4 @@ class AbtractSeriaraizableStore {
     }
 }
 
-module.exports = { AbtractSeriaraizableStore }
+module.exports = { AbstractSeriaraizableStore }

@@ -3,4 +3,9 @@
  */
 const FixMap = require('./fixmap/index.cjs')
 
-module.exports = { FixMap }
+/**
+ * @type {import('./sceriaraized/index.cjs')}
+ */
+const Seriaraized = require('./sceriaraized/index.cjs')
+
+module.exports = { FixMap, Seriaraized }

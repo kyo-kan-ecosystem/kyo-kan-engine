@@ -1,6 +1,6 @@
-const { AbtractSeriaraizableStore } = require('../../../../interfacade/store/seriaraizable.cjs')
+const { AbstractSeriaraizableStore } = require('../../../../interfacade/store/seriaraizable.cjs')
 const { Context } = require('../../class.cjs')
-class Class extends AbtractSeriaraizableStore {
+class Class extends AbstractSeriaraizableStore {
     /**
      * @type {import('../../../../interfacade/scenario/loader/protocol').ScenarioLoaderInterFace}
      */

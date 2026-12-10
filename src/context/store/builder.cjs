@@ -1,6 +1,6 @@
 const { ComplexStoreBuilder } = require("../../../interfacade/store/complex_store/builder.cjs")
 const { Builder: seriaraizeStoreBuilder } = require("./seriaraize/builder.cjs")
-// **** 一番最後にbuildしてControllerになゲル
+
 class ContextStoreBuilder extends ComplexStoreBuilder {
 
 
@@ -9,7 +9,7 @@ class ContextStoreBuilder extends ComplexStoreBuilder {
      */
     constructor(seriaraizeStoreBuilderClass = seriaraizeStoreBuilder) {
         super()
-        this.seriaraizeStoreBuilderClass = seriaraizeStoreBuilder
+        this.seriaraizeStoreBuilderClass = seriaraizeStoreBuilderClass
 
 
     }
