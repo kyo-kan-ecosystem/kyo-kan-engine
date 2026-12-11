@@ -83,7 +83,7 @@ class ScenarioPluginPack {
      * @param {string | undefined} [param0.moduleName=undefined] 
      * 
      */
-    addWorkflowPlugin({ id, modulePath = undefined, moduleName = undefined }) {
+    addWorkflowPlugin({ id, modulePath = undefined, moduleName = 'manager' }) {
         this._isEmpty = false
         this.workflows[id] = { modulePath: dynamicDefault(modulePath, this.modulePath) }
         if (isVoid(moduleName) === false) {
