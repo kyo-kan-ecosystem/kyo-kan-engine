@@ -17,6 +17,10 @@ export const Workflow = require('./workflow/class.cjs')
  */
 export const Store = require('./store/class.cjs')
 
+/**
+ * @type {import('./scenario/class.cjs')}
+ */
+export const Scenario = require('./scenario/class.cjs')
 
 
 

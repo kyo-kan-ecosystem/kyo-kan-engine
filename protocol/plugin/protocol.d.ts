@@ -7,7 +7,7 @@ export type WorkflowRef = 'kyo-kan:workflow'
 export type ExecutorRef = 'kyo-kan:executor'
 export type HybridRef = 'kyo-kan:hybrid'
 export type KyoKanExtendedType = 'executor' | 'workflow' | 'both'
-export type PluginMeta = { name: string, description: string, hint?: string, tag?: string[], options: JSONSchema4 }
+export type PluginMeta = { name: string, description: string, hint?: string, tag?: string[], options?: JSONSchema4 }
 export type PluginManager<MetaType =, BuildResultType = any> = {
     meta: (lang?: string | undefined) => MetaType,
     editor: Scenario,

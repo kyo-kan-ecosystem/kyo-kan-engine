@@ -1,6 +1,13 @@
-const { isVoid } = require('../../src/util/is_void.cjs')
+const { deepmerge } = require('deepmerge')
 
 
+/**
+ * ```
+ * const {PluginMangerTemplte} = require()
+ * 
+ * ```
+ * 
+ */
 /**
  * @typedef {import('./protocol.d.ts').PluginManager} PluginManager
  * @implements {PluginManager}
@@ -36,9 +43,15 @@ class PluginMangerTemplate {
 
         const languageText = this._languageTexts[_language]
         const baseMeta = this._meta
-        const name = this.
+        this._cache[_language] = deepmerge(baseMeta, languageText)
+        return this._cache[_language]
 
-    
+
+
+
+
+
+
 
     }
 
