@@ -7,5 +7,10 @@ export type InterfacadeConfigure {
                 namespace: string
             }
         }
+    },
+    scenario: {
+        pluginpack: {
+            defaultname: string
+        }
     }
 }

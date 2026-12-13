@@ -3,11 +3,6 @@ const { ensureArray } = require("../../../../src/util/ensure_array.cjs")
 const { dynamicDefault } = require("../../../../src/util/is_void.cjs")
 
 
-/**
- * 
- * @type {import('../protocol').PluginPackDefaultModuleNameType} 
- */
-const DEFAULT_PLUGINPACK_NAME = 'Pack'
 
 
 
@@ -25,7 +20,7 @@ class PluginPackLoader {
      * 
      * @param {string} defaultPluginPackName  
      */
-    constructor(defaultPluginPackName = DEFAULT_PLUGINPACK_NAME) {
+    constructor(defaultPluginPackName) {
 
         this._loadPlugin = this._loadPluginPack.bind(this)
         this.defaultPluginPackName = defaultPluginPackName

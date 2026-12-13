@@ -13,7 +13,7 @@ class PluginPackLoaderBuilder {
      * @returns 
      */
     build(shared) {
-        return new this.targetClass()
+        return new this.targetClass(shared.configure.values.scenario.pluginpack.defaultname)
     }
 
 }

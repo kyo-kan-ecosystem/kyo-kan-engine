@@ -16,9 +16,6 @@ export type PluginPackageDataTypes = {
     [id in string]: PluginPackagePathLinkType | PluginPackageDirectType
 
 }
-export type PluginPackDefaultModuleType = {
-    Pack: ScenarioPluginPack
-}
-export type PluginPackDefaultModuleNameType = keyof PluginPackDefaultModuleType
+
 
 

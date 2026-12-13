@@ -13,6 +13,13 @@ const DEFAULT_CONFIGURE = {
         }
 
 
+
+
+    },
+    scenario: {
+        pluginpack: {
+            defaultname: 'Pack'
+        }
     }
 
 }
