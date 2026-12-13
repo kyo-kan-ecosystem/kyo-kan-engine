@@ -1,5 +1,7 @@
 
+
 const { ScenarioIntermidiateExpressionBuilder } = require("../../intermidiate_expression/builder.cjs")
+const { ScenarioIntermidiateExpression } = require("../../intermidiate_expression/class.cjs")
 
 
 const DEFAULT_INTERMEDIATE_EXPRESSION_BUILDER = new ScenarioIntermidiateExpressionBuilder()
@@ -37,16 +39,17 @@ class RoutingLoader {
             return { isExist: false }
 
         }
-        return await this._loadContext(loadResult)
+        // @ts-ignore
+        return await this._loadContext(loadResult.scenario)
     }
     /**
      * 
-     * @param {import("../protocol").ScenarioLoadResult} loadResult 
-     * @returns 
+     * @param {import("../../intermidiate_expression/class.cjs").ScenarioIntermidiateExpression?} scenario 
+     *  
      */
-    async _loadContext(loadResult) {
-        const context = await loadResult.scenario?.getContext()
-        const plugins = await loadResult.scenario?.pluginBundle.getWorkflowAndExecutorPlugins()
+    async _loadContext(scenario) {
+        const context = await scenario?.getContext()
+        const plugins = await scenario?.pluginBundle.getWorkflowAndExecutorPlugins()
         context?.setPlugins(plugins?.workflows, plugins?.executors)
         return Object.assign({ isExist: true }, context)
     }
@@ -99,7 +102,7 @@ class RoutingLoader {
     async getContextFromScenario(scenario) {
 
         const interMidateExpression = await this.interMidiateExpressionBuilder.build(scenario)
-        return this._loadContext({ isExist: true, scenario: interMidateExpression })
+        return await this._loadContext(interMidateExpression)
     }
 
 
