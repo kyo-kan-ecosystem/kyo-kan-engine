@@ -1,3 +1,4 @@
+
 const { ScenarioIntermidiateExpressionBuilder } = require("../../intermidiate_expression/builder.cjs")
 
 
@@ -31,11 +32,19 @@ class RoutingLoader {
      * @param {import("../protocol").ScenarioID} scenarioID
      */
     async loadContext(scenarioID) {
-        const loadResult = await this.loadScenario(scenarioID)
+        const loadResult = await this.loadScenarioFromId(scenarioID)
         if (loadResult.isExist === false) {
             return { isExist: false }
 
         }
+        return await this._loadContext(loadResult)
+    }
+    /**
+     * 
+     * @param {import("../protocol").ScenarioLoadResult} loadResult 
+     * @returns 
+     */
+    async _loadContext(loadResult) {
         const context = await loadResult.scenario?.getContext()
         const plugins = await loadResult.scenario?.pluginBundle.getWorkflowAndExecutorPlugins()
         context?.setPlugins(plugins?.workflows, plugins?.executors)
@@ -47,7 +56,7 @@ class RoutingLoader {
      */
     async loadPlugins(scenarioID) {
 
-        const loadResult = await this.loadScenario(scenarioID)
+        const loadResult = await this.loadScenarioFromId(scenarioID)
         if (loadResult.isExist === false) {
             return { isExist: false }
 
@@ -64,7 +73,7 @@ class RoutingLoader {
      * @param {import("../protocol").ScenarioID} scenarioID
      * @returns {Promise<import("../protocol").ScenarioLoadResult>}
      */
-    async loadScenario(scenarioID) {
+    async loadScenarioFromId(scenarioID) {
         const interMidateId = this._generateId(scenarioID)
         const intermidiateResult = await this.interMidiateStore.get(interMidateId)
         if (intermidiateResult.isExist === true) {
@@ -83,6 +92,16 @@ class RoutingLoader {
 
 
     }
+    /**
+     * 
+     * @param {import("../../class.cjs").Scenario} scenario 
+     */
+    async getContextFromScenario(scenario) {
+
+        const interMidateExpression = await this.interMidiateExpressionBuilder.build(scenario)
+        return this._loadContext({ isExist: true, scenario: interMidateExpression })
+    }
+
 
 
 

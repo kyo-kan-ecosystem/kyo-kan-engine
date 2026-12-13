@@ -23,7 +23,8 @@ export type ScenarioLoadResult = {
 export interface ScenarioLoaderInterFace {
     loadContext(scenarioID: ScenarioID) => Promise<ContextLoadResult>
     loadPlugins(scenarioID: ScenarioID) => Promise<PluginsLoadResult>
-    loadScenario(scenarioID: ScenarioID) => Promise<ScenarioLoadResult>
+    loadScenarioFromId(scenarioID: ScenarioID) => Promise<ScenarioLoadResult>
+    getContextFromScenario(scenario: Scenario) => Promise<ContextLoadResult>
 
 
 }
