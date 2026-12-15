@@ -11,7 +11,7 @@ export interface StoreInterface<ValueType = any> {
 }
 
 export interface StoreBuilderInterface {
-    build: (nameSpace: sting, epoc: number) => StoreInterface
+    build: (nameSpace: string, epoc: number) => StoreInterface
 }
 
 export interface ConsistantStoreBuilderInterFace {

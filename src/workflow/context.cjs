@@ -72,7 +72,7 @@ class WorkflowsContext {
      * @param {import("../context/class.cjs").Context<any, any>} context
      * @param {import("../states/protocol").StateType} state
      * @param {any} request
-     * @returns {import("../../protocol/index.protocol").Context.MaybeContexts}
+     * @returns {import("../../protocol/context/protocol").MaybeContexts}
      * */
     go(context, state, request) {
 
@@ -146,7 +146,7 @@ class WorkflowsContext {
      * @param {*} request     * 
      * @param {import("../states/protocol").StateType} subworkflowState
      * @param {import("../states/protocol").StateType} workflowState
-     * @returns {import("../../protocol/index.protocol").Context.MaybeContexts}
+     * @returns {import("../../protocol/context/protocol").MaybeContexts}
      */
     returnFromSub(subworkflowState, workflowState, context, request) {
         const { workflow, configure } = this.getWorkflowFromState(subworkflowState)

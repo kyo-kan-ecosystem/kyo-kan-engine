@@ -2,7 +2,7 @@
 import type { ExecuteMode } from "../../sequence/protocol"
 
 
-type EngineConfigure<SequenceType = ExecuteMode> = {
+export type EngineConfigure<SequenceType = ExecuteMode> = {
     root: {
         workflow: {
             plugin: string,
@@ -26,4 +26,3 @@ type EngineConfigure<SequenceType = ExecuteMode> = {
 }
 
 
-export type Repositry = { EngineConfigure }

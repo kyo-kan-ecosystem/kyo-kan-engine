@@ -111,7 +111,7 @@ class Context {
     _countRef
 
     /**
-     * @type {Object<any, any>}
+     * @type {Object}
      */
     _linkMap
 

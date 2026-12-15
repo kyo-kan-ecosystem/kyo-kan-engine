@@ -1,2 +1,2 @@
-export * from './protocol.d.ts'
-export * as Resolver from './resolver/protocol.d.ts'
+export * from './protocol'
+export * as Resolver from './resolver/protocol'

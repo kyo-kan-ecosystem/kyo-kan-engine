@@ -163,10 +163,8 @@ class BordsContext extends StackSuperimpositionLinkTree {
 
 
     /**
-     * @param {{nameMap:LinkMapType, global:any} & import("../util/stack/protocol").SeriaraizableStackTreeData} params
+     * @param {*} params
      */
-
-    // @ts-ignore
     setReference(params) {
 
         // @ts-ignore

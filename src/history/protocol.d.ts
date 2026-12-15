@@ -10,16 +10,6 @@ export type Logs<LogT = any> = {
 }
 
 
-
-
-export type BackResult = {
-    log: LogT,
-    depth: number,
-    branchId: any
-}
-
-
-
 export type BranchLogItem = {
     id: any,
     depth: number
@@ -37,7 +27,7 @@ export type LinkItem = {
     branchId: any,
     step: number,
     isBranchOut: boolean
-
+}
 export type LinkMap = {
     [k in any]: LinkItem
 }

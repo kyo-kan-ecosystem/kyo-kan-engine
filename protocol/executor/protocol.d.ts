@@ -1,6 +1,6 @@
 import type { ResolverParseContext } from "../../src/resolver/interfacade/parse_context.cjs"
 
-import { Context } from "../context/protocol"
+import type { Context } from "../context/class.cjs"
 
 export * from '../../src/executor/protocol'
 
@@ -15,8 +15,8 @@ export type WithProcessConfigure = {
 }
 export type MaybeWithProcessConfigure = Partial<WithProcessConfigure>
 
-export type WithEnter {
-    enter: ExecutorFunctionBaseType
+export interface WithEnter {
+    enter: (context: Context, request: any, options: any) => void
 }
 
 

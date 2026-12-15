@@ -1,1 +1,1 @@
-export * from './protocol.d.ts'
+export * from './protocol'

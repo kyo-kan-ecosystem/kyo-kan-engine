@@ -1,7 +1,8 @@
-import { Context } from "../../../protocol/index.protocol"
+import { Context } from "../../../protocol/index.cjs"
 import { SharedObjects, SharedStoreBuildersAndConfigure } from "../../protocol"
+import type { Scenario } from "../class.cjs"
 import type { ScenarioIntermidiateExpression } from "../intermidiate_expression/class.cjs"
-import type { Scenario } from "../scenario.cjs"
+
 export type PluginsLoadResult = {
     isExist: boolean,
     workflows?: any,
@@ -9,7 +10,7 @@ export type PluginsLoadResult = {
 }
 export type ContextLoadResult = {
     isExist: boolean,
-    context?: Context.Class
+    context?: Context
 }
 export type ScenarioID = {
     nameSpace: string,
@@ -21,10 +22,10 @@ export type ScenarioLoadResult = {
     scenario?: ScenarioIntermidiateExpression
 }
 export interface ScenarioLoaderInterFace {
-    loadContext(scenarioID: ScenarioID) => Promise<ContextLoadResult>
-    loadPlugins(scenarioID: ScenarioID) => Promise<PluginsLoadResult>
-    loadScenarioFromId(scenarioID: ScenarioID) => Promise<ScenarioLoadResult>
-    getContextFromScenario(scenario: Scenario) => Promise<ContextLoadResult>
+    loadContext: (scenarioID: ScenarioID) => Promise<ContextLoadResult>
+    loadPlugins: (scenarioID: ScenarioID) => Promise<PluginsLoadResult>
+    loadScenarioFromId: (scenarioID: ScenarioID) => Promise<ScenarioLoadResult>
+    getContextFromScenario: (scenario: Scenario) => Promise<ContextLoadResult>
 
 
 }
@@ -34,7 +35,7 @@ export type ScenarioLoadRawResult = {
 }
 export interface ScenarioLoaderRawInterFace {
 
-    loadScenario(scenarioID: ScenarioID) => Promise<ScenarioLoadRawResult> | ScenarioLoadRawResult
+    loadScenario: (scenarioID: ScenarioID) => Promise<ScenarioLoadRawResult> | ScenarioLoadRawResult
 
 
 }

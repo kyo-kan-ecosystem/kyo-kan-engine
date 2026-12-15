@@ -1,5 +1,5 @@
 
-import { SerializedHistoryData<number> } from "../../history/protocol"
+import { SerializedHistoryData } from "../../history/protocol"
 export type ContextHistoryInit = {
     history?: SerializedHistoryData<number>;
     contextBranchId: any;

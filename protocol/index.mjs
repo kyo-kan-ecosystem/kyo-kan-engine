@@ -22,5 +22,8 @@ export const Store = require('./store/class.cjs')
  */
 export const Scenario = require('./scenario/class.cjs')
 
-
+/**
+ * @type {import('./context/class.cjs')}
+ */
+export const Context = require('./context/class.cjs')
 

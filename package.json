@@ -16,6 +16,7 @@
     },
     "./protocol/types": "./protocol/index.protocol.d.ts",
     "./protocol/classes": {
+      "module": "./protocol/index.mjs",
       "import": "./protocol/index.mjs",
       "require": "./protocol/index.cjs",
       "default": "./protocol/index.mjs"

@@ -1,6 +1,7 @@
-import { MaybeContexts } from "../../../protocol/index.protocol"
+import { MaybeContexts } from "../../../protocol/context/protocol"
 import { PluginConfigureProtocol, PluginConfigureReadableProtocolBase, PluginConfigureReadablInPlaceProtocol } from "../../../protocol/plugin/protocol"
-import type { ResolverParseContext } from "../../resolver/index.cjs"
+import type { ResolverParseContext } from "../../resolver/interfacade/parse_context.cjs"
+
 import type { Context } from "../../states/protocol"
 
 
@@ -50,7 +51,7 @@ export type WorkflowStep<ContextType = Context<any, any>> = {
 export type WorkflowSteps<ContextType = Context<any, any>> = WorkflowStep<ContextType>[]
 export type MaybeWorkflowSteps = WorkflowSteps | WorkflowStep
 
-export type WorflowControllFunction<FlowDatasType = {}, OptionsType = any, RequestType = any, ContextType = Context<any, any>> = (context: ContextType, configure: WorkflowConfigure<FlowDatasType, OptionsType> request: RequestType) => MaybeContexts
-export type WorkflowGetFlowDatasFunction<FlowDatasType = any, FlowDatasType = any> = (configure: WorkflowConfigureInPlace, resolver: ResolverParseContext) => FlowDatasType // protocol example
+export type WorflowControllFunction<FlowDatasType = {}, OptionsType = any, RequestType = any, ContextType = Context<any, any>> = (context: ContextType, configure: WorkflowConfigure<FlowDatasType, OptionsType>, request: RequestType) => MaybeContexts
+export type WorkflowGetFlowDatasFunction<FlowDatasType = any, ResultType = any> = (configure: WorkflowConfigureInPlace<FlowDatasType>, resolver: ResolverParseContext) => ResultType// protocol example
 
 

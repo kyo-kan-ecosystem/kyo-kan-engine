@@ -1,13 +1,13 @@
-import type { States } from "../states/context.cjs"
-import type { Bords } from "../bords/context.cjs"
+import type { StatesContext } from "../states/context.cjs"
+import type { BordsContext } from "../bords/context.cjs"
 
 import type { WorkflowsContext } from "../workflow/context.cjs"
 import type { HistoriesContext } from "../history/context.cjs"
 import type { ExecutorsContext } from "../executor/context.cjs"
 import { EngineContext } from "../engine/context.cjs"
 export type StackTrees = {
-    states: States,
-    bords: Bords
+    states: StatesContext,
+    bords: BordsContext
 }
 
 export type ImutableDataContexts = {
@@ -21,9 +21,9 @@ export type ImutableData = {
 }
 
 export type MutableDataContexts = {
-    bords: Bords,
+    bords: BordsContext,
     histories: HistoriesContext,
-    states: States,
+    states: StatesContext,
 }
 
 
@@ -33,7 +33,7 @@ export type MutableDataContexts = {
 export type ContextDataInterFace = ImutableDataContexts & MutableDataContexts
 
 
-export type ForkFunctionType = (id: number?, context: any) => any
+export type ForkFunctionType = (id: number | undefined, context: any) => any
 export interface MaybeForkInterface {
     fork: ForkFunctionType
 }
@@ -50,10 +50,10 @@ export type ContextSerializableData = Partial<{
     bords: any,
     workflows: any,
     histories: any,
-    branches: Object<any, any>,
+    branches: any,
     executors: any,
     _countRef: { n: number }
-    _linkMap: Object<any, any>
+    _linkMap: Object
     _branchId: number
 
 }>

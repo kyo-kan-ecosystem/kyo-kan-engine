@@ -1,6 +1,6 @@
 import { WithScenarioPath } from "../../interfacade/scenario_path/protocol"
 import type { ExecutorsContext } from "./context.cjs"
-import { PluginConfigureReadableProtocolBase, PluginConfigureProtocol } from "../../protocol/plugin/protocol"
+import { PluginConfigureReadableProtocolBase, PluginConfigureProtocol, PluginConfigureReadablInPlaceProtocol } from "../../protocol/plugin/protocol"
 
 
 type ExecutorConfiguresExtend<SubworkflowsType = any> = {
@@ -21,7 +21,7 @@ export type SubworkflowsConfigureInnerSettingFormat<ConfigureType = any> = {
 }
 
 export type SubworkflowsConfigureFormat<ConfigureType = any> = {
-    [name in any]: SubworflowsOuterSettingFormat | SubworkflowsConfigureInnerSettingFormat<ConfigureType>
+    [name in any]: PluginConfigureReadablInPlaceProtocol | SubworkflowsConfigureInnerSettingFormat<ConfigureType>
 }
 
 

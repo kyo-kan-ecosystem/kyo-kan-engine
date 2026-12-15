@@ -1,7 +1,7 @@
 import { WithScenarioPath } from "../../interfacade/scenario_path/protocol";
-import { PluginConfigureReadableProtocolBase, PluginConfigureBase } from "../../protocol/plugin/protocol.d.ts"
+import { PluginConfigureReadableProtocolBase, PluginConfigureBase } from "../../protocol/plugin/protocol"
 
-export * from './plugin/protocol.d.ts'
+export * from './plugin/protocol'
 export type { AbstractWorkflow as WorkflowPlugin } from "./plugin/protocol.class.cjs"
 export type WorkflowState<StateType = any, InitDataType = any, InitStateType = any> = {
     id: any;
@@ -23,14 +23,14 @@ export type WorkflowStateMember = {
 
 
 
-export type SubworkflowDefinition {
-    plugin: string,
+export type SubworkflowDefinition = {
+    plugin: string
 
 }
 
 export type WorkflowContextInit = {
-    plugins?: Object<any, any>,
-    configures?: Object<any, WorkflowPluginConfigure>,
+    plugins?: Object,
+    configures?: Object,
     pluginsClass?: any,
     configuresClass?: any,
 
