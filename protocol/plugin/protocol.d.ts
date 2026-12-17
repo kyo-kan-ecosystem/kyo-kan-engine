@@ -20,7 +20,7 @@ export type PluginConfigureBase<OptionsType = any, ExtendType = any> = {
 
 export type PluginConfigureLink = { id: any }
 
-export type PluginConfigureReadablInPlaceProtocol<OptionsType = any, ExtendType = {}> = PluginConfigureBase<OptionsType, ExtendType>
-export type PluginConfigureReadableProtocolBase<OptionsType = any, ExtendType = {}> = PluginConfigureReadablInPlaceProtocol<OptionsType, ExtendType> | PluginConfigureLink
+export type PluginConfigureReadableInPlaceProtocol<OptionsType = any, ExtendType = {}> = PluginConfigureBase<OptionsType, ExtendType>
+export type PluginConfigureReadableProtocolBase<OptionsType = any, ExtendType = {}> = PluginConfigureReadableInPlaceProtocol<OptionsType, ExtendType> | PluginConfigureLink
 
 export type PluginConfigureProtocol<OptionsType = any, ExtendType = any> = PluginConfigureBase<OptionsType, ExtendType> & WithScenarioPath
