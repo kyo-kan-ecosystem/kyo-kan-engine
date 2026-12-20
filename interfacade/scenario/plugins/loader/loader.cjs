@@ -50,7 +50,7 @@ class PluginPackLoader {
      */
     async _loadPluginPack(resolvedPath) {
         const mod = await import(resolvedPath.path)
-        const modNames = ensureArray(dynamicDefault(resolvedPath.moduleName, this.defaultPluginPackName))
+        const modNames = ensureArray(dynamicDefault(resolvedPath.modulePath, this.defaultPluginPackName))
         let ret = mod
         for (const modName of modNames) {
             ret = ret[modName]

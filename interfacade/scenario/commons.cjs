@@ -19,3 +19,5 @@ function stringifiUrl(formatedUrl) {
 
 
 }
+
+module.exports = { stringifiUrl }
