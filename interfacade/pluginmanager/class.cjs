@@ -1,4 +1,4 @@
-const deepmerge = require('deepmerge')
+const { default: deepmerge } = require('deepmerge')
 
 
 
@@ -42,7 +42,7 @@ class PluginManager {
      */
     meta(language) {
 
-        let _language = language
+        let _language = language || ''
         // @ts-ignore
         if (language in this._languageTexts === false) {
             _language = this._defaultLanguage

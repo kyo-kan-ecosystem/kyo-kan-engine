@@ -6,6 +6,10 @@
         "protocol/**/*",
         "exports/**/*"
     ],
+    "exclude": [
+        "node-modules/**/*",
+        "../../node_modules/**/*"
+    ],
     "compilerOptions": {
         "lib": [
             "esnext"
@@ -16,7 +20,7 @@
         "incremental": true,
         "checkJs": true,
         "strict": true,
-        "module": "esnext",
+        "module": "commonjs",
         "types": [
             "node",
             "mocha",
