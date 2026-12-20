@@ -1,4 +1,5 @@
 import { createRequire } from "module"
+// @ts-ignore
 const require = createRequire(import.meta.url);
 
 /**
@@ -20,4 +21,6 @@ export const ScenarioPath = require('../interfacade/scenario_path/scenario_path.
  */
 export const Scenario = require('../interfacade/scenario/index.cjs')
 
+
+export const { PluginManager } = require('../interfacade/pluginmanager/class.cjs')
 

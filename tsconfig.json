@@ -3,6 +3,8 @@
         "src/**/*",
         "void/void.ts",
         "interfacade/**/*",
+        "protocol/**/*",
+        "exports/**/*"
     ],
     "compilerOptions": {
         "lib": [
@@ -14,7 +16,7 @@
         "incremental": true,
         "checkJs": true,
         "strict": true,
-        "module": "commonjs",
+        "module": "esnext",
         "types": [
             "node",
             "mocha",

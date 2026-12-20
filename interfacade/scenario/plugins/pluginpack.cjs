@@ -18,7 +18,7 @@ class ScenarioPluginPack {
     url
 
     /**
-     * @type {string | undefined} 
+     * @type {string | string[] | undefined} 
      */
     moduleName
 

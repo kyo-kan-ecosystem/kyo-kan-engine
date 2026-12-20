@@ -1,4 +1,5 @@
-const { deepmerge } = require('deepmerge')
+const deepmerge = require('deepmerge')
+
 
 
 /**
@@ -9,15 +10,20 @@ const { deepmerge } = require('deepmerge')
  * 
  */
 /**
- * @typedef {import('./protocol.d.ts').PluginManager} PluginManager
- * @implements {PluginManager}
+ * 
+ * @typedef {import('../../protocol/plugin/protocol.d.ts')} PluginManagerType
+ * @implements {PluginManagerType}
  */
-class PluginMangerTemplate {
+class PluginManager {
+    /**
+     * @type {import('../scenario/class.cjs').Scenario}
+     */
+    editor
     /**
      * 
      * @param {*} pluginClass
-     * @param {import('../../exports/index.cjs').Scenario["Class"]} editorScenario
-     * @param {Partial<import('./protocol').PluginMeta>} meta
+     * @param {import('../scenario/class.cjs').Scenario} editorScenario
+     * @param {Partial<import('../../protocol/plugin/protocol').PluginMeta>} meta
      * @param {*} defaultLanguage
      * @param {*} languageTexts     
      */
@@ -31,19 +37,26 @@ class PluginMangerTemplate {
 
 
     }
+    /**
+     * @param {string | undefined} language
+     */
     meta(language) {
 
         let _language = language
+        // @ts-ignore
         if (language in this._languageTexts === false) {
             _language = this._defaultLanguage
         }
+        // @ts-ignore
         if (_language in this._cache) {
             return this._cache
         }
 
         const languageText = this._languageTexts[_language]
         const baseMeta = this._meta
+        // @ts-ignore
         this._cache[_language] = deepmerge(baseMeta, languageText)
+        // @ts-ignore
         return this._cache[_language]
 
 
@@ -62,4 +75,4 @@ class PluginMangerTemplate {
 
 }
 
-module.exports = { PluginMangerTemplate }
+module.exports = { PluginManager }

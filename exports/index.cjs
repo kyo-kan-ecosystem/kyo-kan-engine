@@ -16,11 +16,11 @@ const Controller = require('../interfacade/controller/index.cjs')
 /**
  * @type {import('../interfacade/scenario_path/scenario_path.cjs')}
  */
-const ScenarioPath = require('../ interfacade / scenario_path / scenario_path.cjs')
+const ScenarioPath = require('../interfacade/scenario_path/scenario_path.cjs')
 
 
-/**
- * @type {import('../interfacade/scenario/index.cjs')}
- */
-const Scenario = require('../interfacade/scenario/index.cjs')
-module.exports = { Src, InterFacade, Controller, ScenarioPath, Scenario }
+
+const { Scenario } = require('../interfacade/scenario/class.cjs')
+const { ScenarioPluginPack } = require('../interfacade/scenario/plugins/pluginpack.cjs')
+const { PluginManager } = require('../interfacade/pluginmanager/class.cjs')
+module.exports = { Src, InterFacade, Controller, ScenarioPath, Scenario, PluginManager }
