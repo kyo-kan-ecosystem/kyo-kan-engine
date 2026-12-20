@@ -2,7 +2,7 @@
 
 export type ScenarioPluginPackUrlFormat = {
     url: string;
-    moduleName?: string | undefined
+    modulePath?: string | undefined | string[]
 }
 export type ScenarioJsonFormat = {
     root: any;

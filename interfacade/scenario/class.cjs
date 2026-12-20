@@ -92,7 +92,7 @@ class Scenario {
              */
             const pluginPackURL = { url: pluginPack.url }
             if (isVoid(pluginPack.moduleName) === false) {
-                pluginPackURL.moduleName = pluginPack.moduleName
+                pluginPackURL.modulePath = pluginPack.moduleName
             }
             pluginPacks.push(pluginPackURL)
 

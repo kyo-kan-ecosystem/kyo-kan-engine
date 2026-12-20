@@ -28,7 +28,7 @@ class Class {
         }
         return {
             path: value,
-            moduleName: formatedUrl.moduleName
+            moduleName: formatedUrl.modulePath
         }
 
 
